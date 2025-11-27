@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <title>测试工具Web端</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/socket.io@4.7.2/client-dist/socket.io.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>远程测试工具</h1>
+
+        <!-- 用例选择区域 -->
+        <div class="case-selection">
+            <h2>1. 选择测试用例</h2>
+            <div class="case-list">
+                {% for case_id, case_info in cases.items() %}
+                <div class="case-item">
+                    <input type="checkbox" id="{{case_id}}" name="case" value="{{case_id}}">
+                    <label for="{{case_id}}">{{case_id}} - {{case_info.name}}</label>
+                    <span class="case-desc">{{case_info.desc}}</span>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- 测试配置区域 -->
+        <div class="config-area">
+            <h2>2. 测试配置</h2>
+            <div class="config-item">
+                <label>测试轮次：</label>
+                <input type="number" id="rounds" min="1" value="1">
+            </div>
+            <div class="config-item">
+                <label>目标邮箱：</label>
+                <input type="email" id="target_email" placeholder="接收报告的邮箱">
+            </div>
+            <div class="config-item">
+                <label>抄送邮箱：</label>
+                <input type="email" id="cc_email" placeholder="可选，多个邮箱用逗号分隔">
+            </div>
+            <button id="start-test">开始测试</button>
+        </div>
+
+        <!-- 测试状态区域 -->
+        <div class="status-area">
+            <h2>3. 测试状态</h2>
+            <div class="status-item">
+                <label>任务ID：</label>
+                <span id="task_id">-</span>
+            </div>
+            <div class="status-item">
+                <label>执行状态：</label>
+                <span id="task_status">未开始</span>
+            </div>
+            <div class="status-item">
+                <label>当前轮次：</label>
+                <span id="current_round">-</span>
+            </div>
+            <div class="status-item">
+                <label>当前执行用例：</label>
+                <span id="current_case">-</span>
+            </div>
+            <div class="status-item">
+                <label>执行进度：</label>
+                <div class="progress-bar">
+                    <div id="progress" style="width: 0%"></div>
+                </div>
+                <span id="progress-text">0%</span>
+            </div>
+        </div>
+
+        <!-- 日志展示区域 -->
+        <div class="log-area">
+            <h2>4. 实时日志</h2>
+            <div id="log-content"></div>
+        </div>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
